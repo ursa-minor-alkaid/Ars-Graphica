@@ -44,12 +44,12 @@ SVG 产物需要位图时使用 `scripts/export-png.mjs`。脚本调用本机 Ch
 node scripts/export-png.mjs figure.svg
 node scripts/export-png.mjs figure.svg figure@300dpi.png --dpi=300
 node scripts/export-png.mjs figure.svg --width=1950
-node scripts/export-png.mjs figure.svg --transparent
+node scripts/export-png.mjs figure.svg --white-bg
 ```
 
 - 默认 3×：960 宽画布输出 2880 px 宽，6.5 in 印刷宽度下约 443 ppi
 - 倍率参数 `--scale` / `--dpi` / `--width` / `--height` 四选一；`--dpi` 以 96 CSS DPI 为基准换算
-- 默认白底；`--transparent` 输出透明背景
+- 默认透明背景（SVG 自身无底色时输出透明通道）；仅需白底时加 `--white-bg`
 - 未指定输出路径时，PNG 写入 SVG 同目录同名文件
 - 运行环境：Node 22+，本机安装 Chrome 或 Edge；浏览器在非默认路径时用 `--browser=<path>`
 
@@ -61,7 +61,7 @@ node scripts/export-png.mjs figure.svg --transparent
 
 - 产物为完整独立的 `.svg` 文件（UTF-8），写入指定路径；未指定时写入当前工作目录
 - 默认画布宽 960，画布由内容外接盒与四边同值留白反推（`W = cw + 2M`、`H = ch + 2M`），指定尺寸时从其规定；文件含 `<title>` 与 `<desc>`
-- 四边留白同值 M（≥ 32，取 4 的倍数），输出前按内容外接盒逐边复算
+- 四边留白同值 M（≥ 28，取 4 的倍数），输出前按内容外接盒逐边复算
 - 颜色一律 `var(--token)`，token 声明放在首个 `<style>` 块的 `svg {}` 选择器中
 - 纯静态输出：无 `<script>`、无事件属性、无 CDN 引用、无外部库、无 HTML 页面壳
 

@@ -13,7 +13,7 @@
  *   --dpi=<n>        按 96 CSS DPI 换算倍率（300 → 3.125×）
  *   --width=<px>     指定输出像素宽（按比例推倍率）
  *   --height=<px>    指定输出像素高（按比例推倍率）
- *   --transparent    背景透明（SVG 自身无底色时生效）
+ *   --white-bg       白色背景（默认透明，SVG 自身无底色时输出透明通道）
  *   --browser=<path> 指定 Chrome / Edge 可执行文件
  *   -h, --help       显示帮助
  */
@@ -38,14 +38,14 @@ const HELP = `SVG → 高清 PNG
   --dpi=<n>        按 96 CSS DPI 换算倍率（300 → 3.125×）
   --width=<px>     指定输出像素宽（按比例推倍率）
   --height=<px>    指定输出像素高（按比例推倍率）
-  --transparent    背景透明（SVG 自身无底色时生效）
+  --white-bg       白色背景（默认透明，SVG 自身无底色时输出透明通道）
   --browser=<path> 指定 Chrome / Edge 可执行文件
   -h, --help       显示帮助
 
 示例:
   node scripts/export-png.mjs figure.svg
   node scripts/export-png.mjs figure.svg out/figure@300dpi.png --dpi=300
-  node scripts/export-png.mjs figure.svg --width=1950 --transparent
+  node scripts/export-png.mjs figure.svg --width=1950 --white-bg
 `;
 
 function fail(message) {
@@ -59,7 +59,7 @@ function parseCli(argv) {
     dpi: null,
     width: null,
     height: null,
-    transparent: false,
+    whiteBg: false,
     browser: process.env.ARS_BROWSER || null,
     help: false,
   };
@@ -72,8 +72,8 @@ function parseCli(argv) {
       options.help = true;
       continue;
     }
-    if (token === '--transparent') {
-      options.transparent = true;
+    if (token === '--white-bg') {
+      options.whiteBg = true;
       continue;
     }
     if (!token.startsWith('--')) {
@@ -325,7 +325,7 @@ async function main() {
 <meta charset="utf-8">
 <style>
 html, body { margin: 0; padding: 0; }
-body { background: ${options.transparent ? 'transparent' : '#FFFFFF'}; }
+body { background: ${options.whiteBg ? '#FFFFFF' : 'transparent'}; }
 img { display: block; width: ${svgSize.width}px; height: ${svgSize.height}px; }
 </style>
 </head>
@@ -355,7 +355,7 @@ img { display: block; width: ${svgSize.width}px; height: ${svgSize.height}px; }
     `--window-size=${Math.round(svgSize.width)},${Math.round(svgSize.height)}`,
     `--screenshot=${shotPath}`,
   ];
-  if (options.transparent) {
+  if (!options.whiteBg) {
     browserArgs.push('--default-background-color=00000000');
   }
   browserArgs.push(pathToFileURL(wrapperPath).href);

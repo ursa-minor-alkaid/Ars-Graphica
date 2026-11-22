@@ -48,12 +48,12 @@ Use `scripts/export-png.mjs` when a bitmap is needed from an SVG artifact. The s
 node scripts/export-png.mjs figure.svg
 node scripts/export-png.mjs figure.svg figure@300dpi.png --dpi=300
 node scripts/export-png.mjs figure.svg --width=1950
-node scripts/export-png.mjs figure.svg --transparent
+node scripts/export-png.mjs figure.svg --white-bg
 ```
 
 - Default 3×: a 960-wide canvas outputs 2880 px in width, about 443 ppi at a 6.5 in print width
 - Choose one of `--scale` / `--dpi` / `--width` / `--height`; `--dpi` is converted against 96 CSS DPI
-- White background by default; `--transparent` outputs a transparent background
+- Transparent background by default (a transparent channel when the SVG itself has no background); add `--white-bg` only when a white background is required
 - Without an output path, the PNG is written next to the SVG under the same name
 - Environment: Node 22+, Chrome or Edge installed locally; use `--browser=<path>` when the browser is in a non-default location
 
@@ -65,7 +65,7 @@ node scripts/export-png.mjs figure.svg --transparent
 
 - The artifact is a complete standalone `.svg` file (UTF-8), written to the given path, or to the current working directory when unspecified
 - Default canvas width is 960, with the canvas derived from the content bounding box and uniform margins (`W = cw + 2M`, `H = ch + 2M`); explicit dimensions take precedence; the file contains `<title>` and `<desc>`
-- All four margins share one value M (≥ 32, in multiples of 4) and are recomputed edge by edge against the content bounding box before output
+- All four margins share one value M (≥ 28, in multiples of 4) and are recomputed edge by edge against the content bounding box before output
 - Colors always use `var(--token)`, with token declarations in the `svg {}` selector of the first `<style>` block
 - Purely static output: no `<script>`, no event attributes, no CDN references, no external libraries, no HTML page shell
 
