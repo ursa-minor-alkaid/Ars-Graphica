@@ -5,8 +5,9 @@
 <h1 align="center"><i>Ars Graphica</i><br>Precision SVG Figure Generation</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v0.2.0-blue" alt="version">
-  <img src="https://img.shields.io/badge/update-2026.10.06-green" alt="update">
+  <img src="https://img.shields.io/badge/version-v0.2.2-blue" alt="version">
+  <img src="https://img.shields.io/badge/update-2026.11.22-green" alt="update">
+  <img src="https://img.shields.io/badge/activation-explicit-red" alt="activation">
 </p>
 
 <p align="center">

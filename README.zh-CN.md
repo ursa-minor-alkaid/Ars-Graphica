@@ -5,8 +5,9 @@
 <h1 align="center"><i>Ars Graphica · 图艺师</i><br>精准 SVG 图形生成</h1>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-v0.2.0-blue" alt="version">
-  <img src="https://img.shields.io/badge/update-2026.10.06-green" alt="update">
+  <img src="https://img.shields.io/badge/version-v0.2.2-blue" alt="version">
+  <img src="https://img.shields.io/badge/update-2026.11.22-green" alt="update">
+  <img src="https://img.shields.io/badge/activation-explicit-red" alt="activation">
 </p>
 
 输入文字描述或图片，输出独立静态 SVG 文件，使用文字约束保证文字定位精确、元素对齐、箭头方向正确；**解决了 svg 在流程图中任意出现的细节错位情况**。
