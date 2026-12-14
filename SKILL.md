@@ -30,7 +30,6 @@ disable-model-invocation: false
 ```
 {{SKILL_DIR}}/
 ├── SKILL.md                    ← 入口（本文件）
-├── README.md                   ← 面向使用者的说明：构成、配色框架、产物
 ├── tokens/
 │   └── visual-tokens.md        ← 视觉 token 框架（颜色值留空待填 + 非颜色 token 定值）
 ├── references/
